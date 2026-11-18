@@ -51,10 +51,11 @@ SRC_URI:remove:pineapple = "\
 # Re-add patchs for qrbx210.since it is removed by SRC_URI:remove:bengal,
 # as bengal is included in qrbx210 MACHINEOVERRIDES.
 # This ensures the patchs are applied correctly for qrbx210 target.
-SRC_URI:append:qrbx210-rbx = "\
+SCARTHGAP_PATCHS = "\
          file://0001-remove-abseil-cpp-build.patch;apply=yes \
          file://0002-Fix-the-compilation-error-of-missing-absl-StrCat-fun.patch;apply=yes \
 "
+SRC_URI:append:qrbx210-rbx = "${@bb.utils.contains('LAYERSERIES_CORENAMES', 'scarthgap', d.getVar('SCARTHGAP_PATCHS'), '', d)}"
 
 S = "${WORKDIR}/src"
 
